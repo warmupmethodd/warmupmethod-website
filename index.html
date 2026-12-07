@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>warmup.method — Created to celebrate | Montevideo, Uruguay</title>
+    <meta name="description"
+        content="Productora de eventos, cultura nocturna y experiencias sensoriales en Montevideo y Punta del Este, Uruguay. Created to celebrate." />
+    <link rel="icon" type="image/svg+xml"
+        href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1793 1547" fill="%23FFFFFF"><path d="M 6,11 L 1,28 L 1,1522 L 13,1540 L 30,1546 L 194,1546 L 217,1541 L 241,1523 L 292,1435 L 659,758 L 833,417 L 858,381 L 889,350 L 924,328 L 963,316 L 997,314 L 1033,320 L 1068,334 L 1093,351 L 1124,385 L 1141,418 L 1149,450 L 1149,479 L 1145,498 L 1126,537 L 1093,571 L 881,714 L 813,765 L 748,819 L 696,870 L 645,940 L 621,985 L 601,1037 L 592,1073 L 586,1118 L 587,1176 L 598,1234 L 614,1279 L 642,1332 L 685,1390 L 730,1436 L 783,1479 L 824,1502 L 876,1522 L 944,1538 L 1007,1545 L 1080,1545 L 1138,1539 L 1209,1524 L 1264,1506 L 1332,1475 L 1393,1437 L 1448,1393 L 1513,1331 L 1555,1283 L 1591,1235 L 1638,1159 L 1668,1099 L 1699,1023 L 1725,943 L 1747,859 L 1768,758 L 1781,670 L 1791,539 L 1791,434 L 1782,312 L 1769,222 L 1748,122 L 1722,30 L 1715,16 L 1707,8 L 1687,1 L 1450,0 L 1432,3 L 1423,11 L 1423,32 L 1455,143 L 1477,250 L 1492,356 L 1500,460 L 1501,559 L 1494,665 L 1481,753 L 1458,849 L 1425,943 L 1392,1013 L 1348,1086 L 1289,1162 L 1232,1217 L 1176,1254 L 1120,1276 L 1058,1286 L 1010,1285 L 970,1279 L 930,1266 L 897,1246 L 870,1219 L 850,1188 L 840,1152 L 842,1120 L 852,1089 L 872,1054 L 902,1018 L 934,988 L 981,952 L 1038,916 L 1122,872 L 1199,837 L 1247,807 L 1291,771 L 1328,733 L 1356,698 L 1380,659 L 1403,608 L 1419,549 L 1425,492 L 1422,429 L 1407,357 L 1387,301 L 1356,239 L 1315,179 L 1291,154 L 1258,128 L 1193,89 L 1124,62 L 1041,45 L 961,43 L 890,53 L 818,76 L 752,111 L 707,145 L 664,188 L 619,244 L 574,311 L 476,485 L 285,865 L 287,44 L 284,28 L 278,16 L 269,8 L 240,0 L 37,1 L 19,3 Z"/></svg>' />
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0B',
+                        anthracite: '#141416',
+                        graphite: '#1C1C20',
+                        hairline: '#26262A',
+                        silverCement: '#9A9AA2',
+                        titanium: '#D4D4D8',
+                        pearl: '#F4F4F6',
+                        pureChrome: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+                        grotesk: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Hoja de estilos separada -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="antialiased selection:bg-pearl selection:text-obsidian">
+
+    <!-- Grano fotográfico sutil -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Cursor personalizado -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+    <div id="custom-cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
+
+    <!-- NAVBAR FLOTANTE -->
+    <header class="fixed top-4 sm:top-6 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-4xl mx-auto pointer-events-auto">
+            <nav aria-label="Navegación principal"
+                class="h-14 sm:h-16 px-3 sm:px-5 rounded-full bg-anthracite/75 backdrop-blur-2xl border border-hairline shadow-[0_16px_40px_rgba(0,0,0,0.65)] flex items-center justify-between gap-4">
+
+                <a href="#inicio" data-interactive class="flex items-center gap-2.5 pl-1.5 group">
+                    <div
+                        class="w-9 h-9 rounded-full bg-obsidian border border-white/15 flex items-center justify-center group-hover:border-pureChrome/60 transition-colors">
+                        <svg width="19" height="19" viewBox="0 0 1793 1547" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" class="text-pureChrome">
+                            <path
+                                d="M 6,11 L 1,28 L 1,1522 L 13,1540 L 30,1546 L 194,1546 L 217,1541 L 241,1523 L 292,1435 L 659,758 L 833,417 L 858,381 L 889,350 L 924,328 L 963,316 L 997,314 L 1033,320 L 1068,334 L 1093,351 L 1124,385 L 1141,418 L 1149,450 L 1149,479 L 1145,498 L 1126,537 L 1093,571 L 881,714 L 813,765 L 748,819 L 696,870 L 645,940 L 621,985 L 601,1037 L 592,1073 L 586,1118 L 587,1176 L 598,1234 L 614,1279 L 642,1332 L 685,1390 L 730,1436 L 783,1479 L 824,1502 L 876,1522 L 944,1538 L 1007,1545 L 1080,1545 L 1138,1539 L 1209,1524 L 1264,1506 L 1332,1475 L 1393,1437 L 1448,1393 L 1513,1331 L 1555,1283 L 1591,1235 L 1638,1159 L 1668,1099 L 1699,1023 L 1725,943 L 1747,859 L 1768,758 L 1781,670 L 1791,539 L 1791,434 L 1782,312 L 1769,222 L 1748,122 L 1722,30 L 1715,16 L 1707,8 L 1687,1 L 1450,0 L 1432,3 L 1423,11 L 1423,32 L 1455,143 L 1477,250 L 1492,356 L 1500,460 L 1501,559 L 1494,665 L 1481,753 L 1458,849 L 1425,943 L 1392,1013 L 1348,1086 L 1289,1162 L 1232,1217 L 1176,1254 L 1120,1276 L 1058,1286 L 1010,1285 L 970,1279 L 930,1266 L 897,1246 L 870,1219 L 850,1188 L 840,1152 L 842,1120 L 852,1089 L 872,1054 L 902,1018 L 934,988 L 981,952 L 1038,916 L 1122,872 L 1199,837 L 1247,807 L 1291,771 L 1328,733 L 1356,698 L 1380,659 L 1403,608 L 1419,549 L 1425,492 L 1422,429 L 1407,357 L 1387,301 L 1356,239 L 1315,179 L 1291,154 L 1258,128 L 1193,89 L 1124,62 L 1041,45 L 961,43 L 890,53 L 818,76 L 752,111 L 707,145 L 664,188 L 619,244 L 574,311 L 476,485 L 285,865 L 287,44 L 284,28 L 278,16 L 269,8 L 240,0 L 37,1 L 19,3 Z"
+                                fill="currentColor" />
+                        </svg>
+                    </div>
+                    <span class="font-grotesk font-semibold tracking-tight text-pearl text-sm sm:text-base">
+                        Warmup <span class="text-silverCement font-normal">Method</span>
+                    </span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide text-silverCement">
+                    <a href="#experiencias" data-interactive
+                        class="hover:text-pureChrome transition-colors py-1">Experiencias</a>
+                    <a href="#nosotros" data-interactive
+                        class="hover:text-pureChrome transition-colors py-1">Manifiesto</a>
+                    <a href="#productos" data-interactive
+                        class="hover:text-pureChrome transition-colors py-1">Productos</a>
+                    <a href="#servicios" data-interactive
+                        class="hover:text-pureChrome transition-colors py-1">Servicios</a>
+                    <a href="#contacto" data-interactive
+                        class="hover:text-pureChrome transition-colors py-1">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/warmup.method/" target="_blank" rel="noopener noreferrer"
+                        data-interactive
+                        class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-pearl hover:bg-pureChrome text-obsidian font-grotesk font-semibold text-xs tracking-wide transition-all duration-300 shadow-[0_0_24px_rgba(255,255,255,0.22)] hover:shadow-[0_0_32px_rgba(255,255,255,0.45)] active:scale-95">
+                        Instagram
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" data-interactive
+                        class="md:hidden w-9 h-9 rounded-full bg-graphite border border-hairline flex items-center justify-center text-pearl hover:border-white/40 transition-colors">
+                        <svg id="icon-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M4 8h16M4 16h16" />
+                        </svg>
+                        <svg id="icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Menú móvil -->
+            <div id="mobile-menu"
+                class="hidden md:hidden mt-2 rounded-3xl bg-anthracite/95 backdrop-blur-2xl border border-hairline p-5 shadow-2xl space-y-3">
+                <a href="#experiencias"
+                    class="mobile-link block px-3 py-2 rounded-xl text-sm font-medium text-silverCement hover:text-pureChrome hover:bg-white/5 transition-colors">Experiencias</a>
+                <a href="#nosotros"
+                    class="mobile-link block px-3 py-2 rounded-xl text-sm font-medium text-silverCement hover:text-pureChrome hover:bg-white/5 transition-colors">Manifiesto</a>
+                <a href="#productos"
+                    class="mobile-link block px-3 py-2 rounded-xl text-sm font-medium text-silverCement hover:text-pureChrome hover:bg-white/5 transition-colors">Productos</a>
+                <a href="#servicios"
+                    class="mobile-link block px-3 py-2 rounded-xl text-sm font-medium text-silverCement hover:text-pureChrome hover:bg-white/5 transition-colors">Servicios</a>
+                <a href="#contacto"
+                    class="mobile-link block px-3 py-2 rounded-xl text-sm font-medium text-silverCement hover:text-pureChrome hover:bg-white/5 transition-colors">Contacto</a>
+                <div
+                    class="pt-3 border-t border-hairline flex items-center justify-between px-3 text-[11px] font-mono text-silverCement">
+                    <span>Created to celebrate.</span>
+                    <span>MVD • UY</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio"
+        class="relative min-h-screen flex flex-col justify-between pt-32 pb-12 overflow-hidden border-b border-hairline">
+
+        <!-- 1. Video de fondo sin audio en reproducción automática -->
+        <video id="hero-bg-video" autoplay muted loop playsinline preload="auto"
+            class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none">
+            <source src="video.mp4" type="video/mp4" />
+        </video>
+
+        <!-- 2. Capa oscura sutil para mantener contraste entre video, grilla y texto -->
+        <div class="pointer-events-none absolute inset-0 bg-obsidian/55 z-0"></div>
+
+        <!-- 3. Canvas de la grilla interactiva POR ENCIMA del video -->
+        <canvas id="hero-grid-canvas" class="absolute inset-0 w-full h-full pointer-events-auto z-0"></canvas>
+
+        <!-- 4. Luces y degradado inferior -->
+        <div
+            class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-white/[0.045] blur-[130px] z-0">
+        </div>
+        <div
+            class="pointer-events-none absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent z-0">
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full my-auto pointer-events-none">
+            <div
+                class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card mb-8 pointer-events-auto">
+                <span class="w-1.5 h-1.5 rounded-full bg-pureChrome shadow-[0_0_10px_#FFFFFF]"></span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-titanium">
+                    Montevideo, Uruguay • Created to celebrate.
+                </span>
+            </div>
+
+            <!-- Titular Editorial con Typewriter activo -->
+            <h1
+                class="font-display font-semibold text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] tracking-tight leading-[1.08] text-silverCement max-w-5xl">
+                <span class="block text-pearl/90 font-normal text-2xl sm:text-4xl md:text-5xl font-grotesk mb-3">
+                    ¿Qué nos mueve?
+                </span>
+                <span class="inline-flex items-baseline flex-wrap">
+                    <span class="relative inline-block pb-2 sm:pb-3 min-w-[260px] sm:min-w-[460px] md:min-w-[620px]">
+                        <span id="typewriter-text" class="text-chrome-gradient font-bold"></span>
+                        <span id="typewriter-cursor"
+                            class="inline-block w-[3px] h-8 sm:h-12 md:h-14 bg-pureChrome ml-1.5 align-middle blink-cursor"></span>
+                        <span
+                            class="absolute left-0 right-0 bottom-0 h-[1.5px] bg-gradient-to-r from-pureChrome/80 via-silverCement/50 to-transparent"></span>
+                    </span>
+                </span>
+            </h1>
+
+            <p class="mt-8 max-w-xl text-base sm:text-lg text-silverCement font-light leading-relaxed">
+                Warmup es una productora de eventos dedicada a crear experiencias que conectan a las personas con lo que
+                más disfrutan: celebrar.
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-center gap-4 pointer-events-auto">
+                <a href="#experiencias" data-interactive
+                    class="px-7 py-3.5 rounded-full bg-pearl hover:bg-pureChrome text-obsidian font-grotesk font-semibold text-sm tracking-wide transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.18)] flex items-center gap-2.5 group">
+                    <span>Explorar Experiencias</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+                <a href="#contacto" data-interactive
+                    class="px-7 py-3.5 rounded-full glass-card text-pearl hover:text-pureChrome font-grotesk font-medium text-sm tracking-wide">
+                    Trabajemos juntos
+                </a>
+            </div>
+        </div>
+
+        <div
+            class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full pt-12 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-silverCement/80 pointer-events-none">
+            <div class="flex items-center gap-3">
+                <span>[ SCROLL ]</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span class="hidden sm:inline text-titanium">@warmup.method</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CINTA EDITORIAL EN MOVIMIENTO (MARQUEE CSS PURO) -->
+    <div class="bg-anthracite border-b border-hairline py-3.5 overflow-hidden select-none">
+        <div class="marquee-track">
+            <div class="marquee-content font-mono text-xs uppercase tracking-[0.26em] text-silverCement">
+                <span class="text-pearl font-medium">WARMUP.METHOD</span>
+                <span>✦</span>
+                <span>CREATED TO CELEBRATE</span>
+                <span>✦</span>
+                <span>CLUB</span>
+                <span>✦</span>
+                <span>ELECTRÓNICA</span>
+                <span>✦</span>
+                <span>TEENS</span>
+                <span>✦</span>
+                <span>ATMOSPHERE</span>
+                <span>✦</span>
+                <span>MONTEVIDEO — PUNTA DEL ESTE - LA PALOMA</span>
+                <span>✦</span>
+            </div>
+            <div class="marquee-content font-mono text-xs uppercase tracking-[0.26em] text-silverCement"
+                aria-hidden="true">
+                <span class="text-pearl font-medium">WARMUP.METHOD</span>
+                <span>✦</span>
+                <span>CREATED TO CELEBRATE</span>
+                <span>✦</span>
+                <span>CLUB</span>
+                <span>✦</span>
+                <span>ELECTRÓNICA</span>
+                <span>✦</span>
+                <span>TEENS</span>
+                <span>✦</span>
+                <span>ATMOSPHERE</span>
+                <span>✦</span>
+                <span>MONTEVIDEO — PUNTA DEL ESTE - LA PALOMA</span>
+                <span>✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. PRÓXIMAS EXPERIENCIAS / LINEUP -->
+    <section id="experiencias" class="py-24 sm:py-32 relative border-b border-hairline bg-[#0C0C0E]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-silverCement block mb-3">01 //
+                        CARTELERA</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-pearl">
+                        Próximas Experiencias
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="experience-filters">
+                    <button data-filter="all" data-interactive
+                        class="exp-filter-btn active px-4 py-2 rounded-full text-xs font-grotesk font-medium bg-pearl text-obsidian transition-all">
+                        Todas
+                    </button>
+                    <button data-filter="club" data-interactive
+                        class="exp-filter-btn px-4 py-2 rounded-full text-xs font-grotesk font-medium glass-card text-silverCement hover:text-pureChrome transition-all">
+                        MVD
+                    </button>
+                    <button data-filter="electronica" data-interactive
+                        class="exp-filter-btn px-4 py-2 rounded-full text-xs font-grotesk font-medium glass-card text-silverCement hover:text-pureChrome transition-all">
+                        PDE
+                    </button>
+                    <button data-filter="otros" data-interactive
+                        class="exp-filter-btn px-4 py-2 rounded-full text-xs font-grotesk font-medium glass-card text-silverCement hover:text-pureChrome transition-all">
+                        La paloma
+                    </button>
+                    <button data-filter="teens" data-interactive
+                        class="exp-filter-btn px-4 py-2 rounded-full text-xs font-grotesk font-medium glass-card text-silverCement hover:text-pureChrome transition-all">
+                        Teens
+                    </button>
+                </div>
+            </div>
+
+            <!-- Renderizado dinámico desde eventos.json -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="experiences-grid"></div>
+        </div>
+    </section>
+
+    <!-- 2. MANIFIESTO — BENTO GRID -->
+    <section id="nosotros" class="py-24 sm:py-32 relative border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-silverCement block mb-3">02 //
+                        MANIFIESTO</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-pearl">
+                        Created to celebrate<span class="text-silverCement">.</span>
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-silverCement max-w-xs leading-relaxed">
+                    Estética, detalle y comunidad desde el corazón de la movida en Uruguay.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+                <div
+                    class="md:col-span-8 glass-card spotlight-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between reveal-up">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-hairline font-mono text-[11px] text-titanium mb-6">
+                            <span>MONTEVIDEO • URUGUAY</span>
+                        </div>
+                        <h3 class="font-grotesk text-2xl sm:text-3xl font-medium text-pearl leading-snug">
+                            Construimos una identidad basada en el detalle, la energía y la creación de espacios donde
+                            todos quieran estar.
+                        </h3>
+                    </div>
+                    <p class="mt-6 text-silverCement font-light leading-relaxed text-sm sm:text-base">
+                        No se trata solo de <strong class="text-pearl font-medium">organizar eventos</strong>. Se trata
+                        de entender a las personas, crear momentos y hacer que cada uno valga la pena.
+                    </p>
+                </div>
+
+                <div data-interactive
+                    class="md:col-span-4 chrome-sheen rounded-3xl border border-hairline p-8 sm:p-10 flex flex-col items-center justify-between min-h-[280px] relative overflow-hidden group reveal-up">
+                    <div class="w-full flex items-center justify-between font-mono text-[11px] text-silverCement">
+                        <span>DESDE</span>
+                        <span
+                            class="w-2 h-2 rounded-full bg-titanium/70 group-hover:bg-pureChrome transition-colors"></span>
+                    </div>
+
+                    <div class="my-auto text-center py-6">
+                        <span
+                            class="font-display font-bold text-5xl sm:text-6xl tracking-widest text-chrome-gradient block group-hover:scale-105 transition-transform duration-500">
+                            2017
+                        </span>
+                        <span class="mt-3 block font-mono text-[11px] uppercase tracking-[0.28em] text-silverCement">
+                            CREANDO EVENTOS
+                        </span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 glass-card spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up"
+                    id="stats-trigger">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-silverCement">01 /
+                        TRAYECTORIA</span>
+                    <div class="my-6">
+                        <div class="font-display text-5xl sm:text-6xl font-bold text-pureChrome flex items-baseline">
+                            <span>+</span><span class="counter-num" data-target="300">0</span>
+                        </div>
+                        <p class="mt-2 text-sm text-titanium font-medium">Eventos producidos</p>
+                    </div>
+                    <p class="text-xs text-silverCement font-light">Eventos propios, experiencias únicas y movidas con
+                        marcas.</p>
+                </div>
+
+                <div
+                    class="md:col-span-4 glass-card spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-silverCement">02 /
+                        COMUNIDAD</span>
+                    <div class="my-6">
+                        <div class="font-display text-5xl sm:text-6xl font-bold text-pureChrome flex items-baseline">
+                            <span>+</span><span class="counter-num" data-target="250">0</span><span>K</span>
+                        </div>
+                        <p class="mt-2 text-sm text-titanium font-medium">Asistentes totales</p>
+                    </div>
+                    <p class="text-xs text-silverCement font-light">Gente que vibra con nuestra estética y nuestro
+                        sonido.</p>
+                </div>
+
+                <div
+                    class="md:col-span-4 glass-card spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-up">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-silverCement">03 /
+                        VENUES</span>
+                    <div class="my-6">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-chrome-gradient tracking-tight">
+                            MVD • PDE • LA PALOMA • ARGENTINA
+                        </div>
+                    </div>
+                    <p class="text-xs text-silverCement font-light">Fechas pensadas de punta a punta: música, luces y
+                        buena vibra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUESTROS PRODUCTOS (10 LOGOS CON @USUARIO INSTAGRAM + ENTRE OTROS...) -->
+    <section id="productos" class="py-24 sm:py-32 relative border-b border-hairline bg-[#0C0C0E]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-silverCement block mb-3">02.5 //
+                        CATÁLOGO & MARCAS</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-pearl">
+                        Nuestros Productos
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-silverCement max-w-xs leading-relaxed">
+                    Eventos & marcas bajo el sello de Warmup Method.
+                </p>
+            </div>
+
+            <!-- Reemplazá href y el @usuarioinstagram en cada tarjeta por el perfil real -->
+            <div id="products-logo-grid"
+                class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 reveal-up">
+                <a href="https://www.instagram.com/permitidos.arde/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 01 — @permitidos.arde"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">01</span>
+                    <img src="productos/PMT2.png" alt="(@permitidos.arde)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @permitidos.arde
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/somosun.bardo/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 02 — @somosun.bardo"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">02</span>
+                    <img src="productos/Bardo.png" alt="Producto 02 (@somosun.bardo)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @somosun.bardo
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/clarita.wmp/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 03 — @clarita.wmp"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">03</span>
+                    <img src="productos/Clarita.png" alt="Producto 03 (@clarita.wmp)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @clarita.wmp
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/casaclub_____/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 04 — @casaclub_____"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">04</span>
+                    <img src="productos/CasaClub.png" alt="Producto 04 (@casaclub_____)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @casaclub_____
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/btob______/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 05 — @btob______"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">05</span>
+                    <img src="productos/b.to.b.png" alt="Producto 05 (@btob______)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @btob______
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/driveshow.wmp" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 06 — @udriveshow.wmp"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">06</span>
+                    <img src="productos/driveshow.png" alt="Producto 06 (@driveshow.wmp)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @driveshow.wmp
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/layerra._/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 07 — @ulayerra._"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">07</span>
+                    <img src="productos/layerra.png" alt="Producto 07 (@layerra._)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 55%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @layerra._
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/stage.wtc/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 08 — @stage.wtc"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">08</span>
+                    <img src="productos/stage.png" alt="Producto 08 (@stage.wtc)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 55%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @stage.wtc
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/nocturna.previas/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 09 — @nocturna.previas"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">09</span>
+                    <img src="productos/Nocturna.png" alt="Producto 09 (@nocturna.previas)"
+                        style="display: block; max-height: 120px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @nocturna.previas
+                    </span>
+                </a>
+
+                <a href="https://www.instagram.com/noteda.__/" target="_blank" rel="noopener noreferrer"
+                    data-interactive aria-label="Producto 10 — @noteda.__"
+                    style="position: relative; display: flex; align-items: center; justify-content: center;"
+                    class="glass-card spotlight-card rounded-2xl p-5 aspect-[4/3] group overflow-hidden focus:outline-none focus:border-pureChrome">
+                    <span class="font-mono text-[10px] text-silverCement/60"
+                        style="position: absolute; top: 12px; left: 14px; z-index: 10;">10</span>
+                    <img src="productos/noteda.png" alt="Producto 10 (@unoteda.__)"
+                        style="display: block; max-height: 76px; width: auto; max-width: 85%; object-fit: contain; margin: 0 auto;"
+                        class="opacity-80 group-hover:opacity-20 group-focus-visible:opacity-20 group-hover:scale-95 transition-all duration-300" />
+                    <span
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none;"
+                        class="font-mono text-xs sm:text-sm font-medium text-pureChrome tracking-tight px-3 text-center break-all opacity-0 scale-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-100 group-focus-visible:scale-100 transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                        @noteda.__
+                    </span>
+                </a>
+            </div>
+
+            <p class="mt-8 font-mono text-xs uppercase tracking-[0.26em] text-silverCement reveal-up">
+                ENTRE OTROS...
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN "EL MÉTODO" -->
+    <section id="servicios" class="py-24 sm:py-32 relative border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4 reveal-up">
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-silverCement block mb-3">03 //
+                        CAPACIDADES 360°</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-pearl mb-6">
+                        El Método
+                    </h2>
+                    <p class="text-silverCement font-light leading-relaxed mb-8 text-sm sm:text-base">
+                        Pasamos de una idea en el aire a una fecha armada al detalle. Todo el equipo empuja para el
+                        mismo lado.
+                    </p>
+
+                    <div class="glass-card rounded-2xl p-6">
+                        <span
+                            class="font-mono text-[11px] uppercase tracking-widest text-pureChrome block mb-2">Producción
+                            B2B & Marcas</span>
+                        <p class="text-xs text-silverCement font-light leading-relaxed">
+                            Desde nuestras fechas propias hasta coproducciones y fiestas a medida donde nos llamen.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-4 reveal-up" id="method-list">
+                    <div class="method-item is-open glass-card rounded-2xl overflow-hidden">
+                        <button type="button" data-interactive
+                            class="method-trigger w-full px-6 sm:px-8 py-6 flex items-center justify-between text-left gap-4">
+                            <div class="flex items-center gap-5">
+                                <span class="font-mono text-xs text-silverCement">01</span>
+                                <h3 class="font-grotesk text-xl sm:text-2xl font-semibold text-pearl">Producción
+                                    Integral</h3>
+                            </div>
+                            <span
+                                class="method-plus w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-pearl text-lg shrink-0">+</span>
+                        </button>
+                        <div class="method-body">
+                            <div
+                                class="method-inner px-6 sm:px-8 pb-6 pt-1 text-sm sm:text-base text-silverCement font-light leading-relaxed border-t border-white/5">
+                                Desde encontrar el spot ideal para cada propuesta hasta diseñar una experiencia completa
+                                alrededor de ella. En Warmup nos encargamos de desarrollar cada detalle: la selección de
+                                locaciones, la producción de barras de autor, sectores VIP, accesos rápidos,
+                                ambientación, sonido, iluminación y todos los servicios que hacen a un evento.
+                                Coordinamos cada pieza, conectamos a los proveedores adecuados y cuidamos cada aspecto
+                                de la producción para que todo funcione de manera fluida. Desde la planificación inicial
+                                hasta el último momento de la noche, transformamos una idea en una experiencia pensada
+                                para disfrutarse de principio a fin.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" data-interactive
+                            class="method-trigger w-full px-6 sm:px-8 py-6 flex items-center justify-between text-left gap-4">
+                            <div class="flex items-center gap-5">
+                                <span class="font-mono text-xs text-silverCement">02</span>
+                                <h3 class="font-grotesk text-xl sm:text-2xl font-semibold text-pearl">Dirección Creativa
+                                    & Visual</h3>
+                            </div>
+                            <span
+                                class="method-plus w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-pearl text-lg shrink-0">+</span>
+                        </button>
+                        <div class="method-body">
+                            <div
+                                class="method-inner px-6 sm:px-8 pb-6 pt-1 text-sm sm:text-base text-silverCement font-light leading-relaxed border-t border-white/5">
+                                Desarrollamos una identidad visual que le da personalidad y carácter a cada evento.
+                                Desde el concepto creativo y el diseño gráfico hasta las animaciones, piezas
+                                audiovisuales y visuales en vivo que acompañan la experiencia en la pista. Creamos
+                                contenido pensado para comunicar, generar expectativa y captar la atención en redes
+                                sociales, manteniendo una estética coherente en cada punto de contacto. Cada pieza forma
+                                parte de un mismo universo visual, diseñado para que el evento tenga una identidad
+                                propia y sea reconocible antes, durante y después de cada edición.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" data-interactive
+                            class="method-trigger w-full px-6 sm:px-8 py-6 flex items-center justify-between text-left gap-4">
+                            <div class="flex items-center gap-5">
+                                <span class="font-mono text-xs text-silverCement">03</span>
+                                <h3 class="font-grotesk text-xl sm:text-2xl font-semibold text-pearl">Diseño Sonoro &
+                                    Escenografía</h3>
+                            </div>
+                            <span
+                                class="method-plus w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-pearl text-lg shrink-0">+</span>
+                        </button>
+                        <div class="method-body">
+                            <div
+                                class="method-inner px-6 sm:px-8 pb-6 pt-1 text-sm sm:text-base text-silverCement font-light leading-relaxed border-t border-white/5">
+                                Diseñamos y producimos experiencias técnicas y escenográficas que transforman por
+                                completo cada espacio. Creamos estructuras temporales, instalaciones visuales y montajes
+                                que se adaptan a la identidad y las necesidades de cada evento. Trabajamos con
+                                iluminación profesional, sistemas de sonido de alta calidad y tecnología audiovisual
+                                para generar ambientes envolventes, acompañar cada momento y potenciar la experiencia
+                                del público. Cada montaje se planifica y ejecuta con atención a los detalles,
+                                priorizando la calidad técnica, la seguridad y el cumplimiento de los estándares
+                                internacionales de producción.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" data-interactive
+                            class="method-trigger w-full px-6 sm:px-8 py-6 flex items-center justify-between text-left gap-4">
+                            <div class="flex items-center gap-5">
+                                <span class="font-mono text-xs text-silverCement">04</span>
+                                <h3 class="font-grotesk text-xl sm:text-2xl font-semibold text-pearl">Curaduría &
+                                    Talento</h3>
+                            </div>
+                            <span
+                                class="method-plus w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-pearl text-lg shrink-0">+</span>
+                        </button>
+                        <div class="method-body">
+                            <div
+                                class="method-inner px-6 sm:px-8 pb-6 pt-1 text-sm sm:text-base text-silverCement font-light leading-relaxed border-t border-white/5">
+                                La música es una parte fundamental de la identidad de cada evento. Por eso,
+                                seleccionamos cuidadosamente artistas locales e internacionales que se alineen con el
+                                concepto, la propuesta y la energía que buscamos transmitir. Diseñamos una programación
+                                musical integral, definiendo cada participación y construyendo un recorrido sonoro que
+                                acompañe la evolución de la noche. Desde los primeros sets de warm-up hasta los momentos
+                                de mayor intensidad y el cierre, coordinamos cada detalle para lograr una propuesta
+                                musical coherente, dinámica y pensada para mantener la conexión con el público durante
+                                toda la experiencia.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO & FOOTER -->
+    <section id="contacto" class="py-24 sm:py-32 relative bg-[#09090A]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <div class="lg:col-span-5 flex flex-col justify-between reveal-up">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.24em] text-silverCement block mb-3">04 //
+                            BOOKING & CONTACTO</span>
+                        <h2
+                            class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-pearl leading-[1.1] mb-6">
+                            Hablemos de tu próximo proyecto.
+                        </h2>
+                        <p class="text-silverCement font-light leading-relaxed text-sm sm:text-base mb-10">
+                            ¿Tenés en mente una producción integral, una activación de marca o querés consultar por un
+                            booking? Escribinos: nuestro equipo te responde en menos de 24 horas.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 pt-6 border-t border-hairline">
+                        <div>
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-widest text-silverCement block mb-1">Ubicación</span>
+                            <span class="text-pearl font-medium text-sm">Montevideo, Uruguay 🇺🇾</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://instagram.com/warmup.method" target="_blank" rel="noopener noreferrer"
+                                data-interactive
+                                class="px-4 py-2.5 rounded-full glass-card text-xs font-mono text-pearl hover:text-pureChrome flex items-center gap-2">
+                                <span>Instagram @warmup.method</span>
+                            </a>
+                            <a href="https://linktr.ee/warmup.method" target="_blank" rel="noopener noreferrer"
+                                data-interactive
+                                class="px-4 py-2.5 rounded-full glass-card text-xs font-mono text-pearl hover:text-pureChrome flex items-center gap-2">
+                                <span>Linktree Oficial</span>
+                            </a>
+                        </div>
+
+                        <div>
+                            <span
+                                class="font-mono text-[11px] uppercase tracking-widest text-silverCement block mb-1">Email
+                                Directo</span>
+                            <button type="button" onclick="copyEmail()" data-interactive
+                                class="inline-flex items-center gap-2.5 text-sm text-titanium hover:text-pureChrome transition-colors">
+                                <span id="email-address">hola@warmupmethod.uy</span>
+                                <span
+                                    class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-hairline text-silverCement">Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal-up">
+                    <div class="glass-card rounded-3xl p-2 sm:p-3 overflow-hidden">
+                        <iframe
+                            src="https://docs.google.com/forms/d/e/1FAIpQLSeMekQuhWJpuxoUiuALQ1cgnqALGdicr9JS_awVMJzCxY5X6Q/viewform?embedded=true"
+                            title="Formulario de contacto de Warmup Method" width="100%" height="620" loading="lazy"
+                            frameborder="0" marginheight="0" marginwidth="0" class="block w-full rounded-2xl bg-white"
+                            style="height: 620px; min-height: 0; border: 0;">
+                            Cargando formulario…
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <footer
+                class="mt-24 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-silverCement">
+                <div class="flex items-center gap-3">
+                    <span class="text-pearl font-semibold">warmup.method</span>
+                    <span>—</span>
+                    <span>Created to celebrate.</span>
+                </div>
+                <div>
+                    © <span id="year-now">2026</span> Warmup Method • Montevideo, Uruguay.
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Toast notificación -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-[9995] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3 rounded-full bg-anthracite border border-white/25 text-pearl font-mono text-xs shadow-2xl">
+        ✓ Correo copiado al portapapeles
+    </div>
+
+    <script>
+            (function () {
+                const grid = document.getElementById('experiences-grid');
+                if (!grid) return;
+
+                const now = new Date();
+                const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+                function parseEventTimestamp(rawDate) {
+                    const clean = (rawDate || '').trim();
+                    if (!clean) return null;
+
+                    const parts = clean.split('-').map(Number);
+                    if (parts.length !== 3 || parts.some(isNaN)) return null;
+
+                    let [year, p2, p3] = parts;
+                    let month = p2;
+                    let day = p3;
+
+                    // Si el segundo valor supera 12, viene en formato YYYY-DD-MM
+                    if (p2 > 12 && p3 >= 1 && p3 <= 12) {
+                        day = p2;
+                        month = p3;
+                    }
+
+                    const dateObj = new Date(year, month - 1, day);
+                    if (
+                        dateObj.getFullYear() !== year ||
+                        dateObj.getMonth() !== month - 1 ||
+                        dateObj.getDate() !== day
+                    ) {
+                        return null;
+                    }
+                    return dateObj.getTime();
+                }
+
+                function escapeHtml(str) {
+                    return String(str || '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;');
+                }
+
+                function createEventCard(ev, index) {
+                    const article = document.createElement('article');
+                    article.setAttribute('data-category', ev.category || 'otros');
+                    article.setAttribute('data-event-date', ev.date || '');
+                    article.setAttribute('data-interactive', '');
+                    article.className = 'tilt-card spotlight-card exp-card glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between group';
+
+                    const eventStart = parseEventTimestamp(ev.date);
+                    const hasValidDate = eventStart !== null;
+                    const isFinished = hasValidDate ? eventStart < todayStart : false;
+
+                    let dateText = ev.dateLabel || ev.date || '';
+                    let dateHiddenClass = '';
+
+                    if (!hasValidDate) {
+                        dateText = 'no hay fecha disponible actualmente';
+                    } else if (isFinished) {
+                        dateText = '';
+                        dateHiddenClass = 'hidden';
+                        article.setAttribute('data-status', 'finalizado');
+                        article.classList.add('opacity-65');
+                    }
+
+                    const btnBaseClasses = 'px-5 py-2.5 rounded-full font-grotesk font-semibold text-xs transition-all';
+                    const actionHtml = isFinished
+                        ? `<button type="button" disabled aria-disabled="true" class="${btnBaseClasses} bg-graphite text-silverCement border border-hairline cursor-not-allowed opacity-80 pointer-events-none">Evento finalizado</button>`
+                        : `<a href="${escapeHtml(ev.url || '#')}" target="_blank" rel="noopener noreferrer" data-interactive class="${btnBaseClasses} bg-pearl hover:bg-pureChrome text-obsidian active:scale-95">${escapeHtml(ev.ctaText || 'Comprar entrada')}</a>`;
+
+                    article.innerHTML = `
+                    <div>
+                        <div class="w-full h-100 rounded-2xl border border-white/10 mb-6 bg-obsidian relative overflow-hidden">
+                            <img src="${escapeHtml(ev.image || '')}" alt="${escapeHtml(ev.title || '')}"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                        </div>
+
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-pearl group-hover:text-pureChrome transition-colors">
+                                    ${escapeHtml(ev.title || '')}
+                                </h3>
+                                <p class="font-mono text-xs text-silverCement mt-1">${escapeHtml(ev.venue || '')}</p>
+                                <p class="event-date-label font-mono text-xs text-titanium mt-1.5 ${dateHiddenClass}">${escapeHtml(dateText)}</p>
+                            </div>
+                            <span class="w-10 h-10 rounded-full border border-hairline flex items-center justify-center text-titanium group-hover:bg-pearl group-hover:text-obsidian transition-all shrink-0">
+                                ↗
+                            </span>
+                        </div>
+
+                        <p class="mt-4 text-sm text-silverCement font-light leading-relaxed">
+                            ${escapeHtml(ev.description || '')}
+                        </p>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-hairline flex items-center justify-between gap-4">
+                        <span class="font-mono text-[11px] text-titanium uppercase tracking-wider">${escapeHtml(ev.age || '')}</span>
+                        ${actionHtml}
+                    </div>
+                `;
+
+                    return {
+                        card: article,
+                        index,
+                        timestamp: hasValidDate ? eventStart : Number.POSITIVE_INFINITY,
+                        isFinished
+                    };
+                }
+
+                fetch('./eventos.json', { cache: 'no-store' })
+                    .then((res) => {
+                        if (!res.ok) throw new Error('No se pudo cargar eventos.json');
+                        return res.json();
+                    })
+                    .then((events) => {
+                        if (!Array.isArray(events)) return;
+
+                        const items = events.map((ev, idx) => createEventCard(ev, idx));
+
+                        // Ordena primero los eventos próximos del más cercano a hoy al más lejano;
+                        // los finalizados quedan al final y los sin fecha después.
+                        items.sort((a, b) => {
+                            if (a.isFinished !== b.isFinished) {
+                                return a.isFinished ? 1 : -1;
+                            }
+                            if (a.timestamp !== b.timestamp) {
+                                return a.timestamp - b.timestamp;
+                            }
+                            return a.index - b.index;
+                        });
+
+                        grid.innerHTML = '';
+                        items.forEach(({ card }) => grid.appendChild(card));
+
+                        document.dispatchEvent(new CustomEvent('events:rendered'));
+                    })
+                    .catch((err) => {
+                        console.error(err);
+                        grid.innerHTML = `<p class="font-mono text-xs text-silverCement col-span-full">No se pudieron cargar las experiencias en este momento.</p>`;
+                    });
+            })();
+
+        // Refuerzo de reproducción automática por si algún navegador pausa al cargar
+        (function () {
+            const bgVideo = document.getElementById('hero-bg-video');
+            if (!bgVideo) return;
+            bgVideo.muted = true;
+            const tryPlay = () => bgVideo.play().catch(() => { });
+            window.addEventListener('DOMContentLoaded', tryPlay, { once: true });
+            document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+        })();
+    </script>
+
+    <!-- Archivo JavaScript separado -->
+    <script src="script.js"></script>
+</body>
+
+</html>

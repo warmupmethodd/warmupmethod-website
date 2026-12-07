@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Permidad",
+    "category": "club",
+    "date": "2026-12-24",
+    "dateLabel": "24 de Diciembre, 2026",
+    "venue": "Lotus Club • WTC Montevideo",
+    "age": "+20",
+    "image": "img/permidad.jpg",
+    "description": "En Navidad, después del brindis, nos vemos en Lotus, bajo las torres del WTC. Juntá a tus amigos, elegí el outfit y vení a bailar hasta que amanezca. Y si te cruzás con esa persona… bueno, es Navidad. Portarse bien era hasta el brindis 🥂🤫",
+    "ctaText": "Comprar entrada",
+    "url": "https://redtickets.uy/evento/Permitidos-Navidad/35131/"
+  },
+  {
+    "title": "Jazmin",
+    "category": "teens",
+    "date": "2026-12-28",
+    "dateLabel": "28 de Diciembre, 2026",
+    "venue": "Lotus La Barra • Punta del Este",
+    "age": "+15",
+    "image": "img/jazmin.png",
+    "description": "El año merece una última noche a la altura. 🌸 Entre el verano, la música y las ganas de seguir celebrando, llega JAZMÍN, para ponerle flores al cierre de este 2026.",
+    "ctaText": "Comprar entrada",
+    "url": "https://cobraticket.uy/e/jazmin-710943"
+  },
+  {
+    "title": "La Yerra - La penultima en vivo",
+    "category": "otros",
+    "date": "2027-01-01",
+    "dateLabel": "1 de Enero, 2027",
+    "venue": "Arena • La Paloma",
+    "age": "+18",
+    "image": "img/layerra-paloma.jpg",
+    "description": "La Yerra llega a Arena La Paloma este 1 de enero con La Penúltima en vivo para arrancar el 2027.",
+    "ctaText": "Comprar entrada",
+    "url": "https://redtickets.uy/evento/LA-YERRA--ARENA-LA-PALOMA/33952/"
+  },
+  {
+    "title": "Clarita — Christmas Edition",
+    "category": "teens",
+    "date": "2026-12-22",
+    "dateLabel": "22 de Diciembre, 2026",
+    "venue": "Lotus Club • WTC Montevideo",
+    "age": "+15",
+    "image": "img/claritanavidad.png",
+    "description": "It's beginning to look a lot like Clarita. Una edición especial para celebrar diciembre a nuestra manera. 🎄",
+    "ctaText": "Comprar entrada",
+    "url": "https://redtickets.uy"
+  },
+  {
+    "title": "Bardo - PDE",
+    "category": "electronica",
+    "date": "2027-01-07",
+    "dateLabel": "7 de Enero, 2027",
+    "venue": "Lotus La Barra • Punta del Este",
+    "age": "+20",
+    "image": "img/bardo-pde.png",
+    "description": "",
+    "ctaText": "Comprar entrada",
+    "url": "https://cobraticket.uy/e/bardo-475995"
+  },
+  {
+    "title": "Bardo - The la Planta en vivo",
+    "category": "otros",
+    "date": "2027-01-04",
+    "dateLabel": "4 de Enero, 2027",
+    "venue": "Arena • La paloma",
+    "age": "+18",
+    "image": "img/bardo-paloma.png",
+    "description": "",
+    "ctaText": "Comprar entrada",
+    "url": "https://redtickets.uy/evento/BARDO--ARENA-LA-PALOMA/33202/"
+  }
+  ,
+  {
+    "title": "Clarita x Alegría - La fiesta del verano",
+    "category": "teens",
+    "date": "2027-01-01",
+    "dateLabel": "1 de Enero, 2027",
+    "venue": "Lotus La Barra • Punta del Este",
+    "age": "+15",
+    "image": "img/claritaxalegria.png",
+    "description": "Este 1 de enero, Clarita y Alegria se unen para recibir el 2027 en una noche que reúne a Uruguay y Argentina. Después de dos encuentros que dejaron grandes recuerdos, volvemos a encontrarnos en OAK — Lotus La Barra. La primera fiesta del 2027. La fiesta del verano.",
+    "ctaText": "Comprar entrada",
+    "url": "https://redtickets.uy/evento/BARDO--ARENA-LA-PALOMA/33202/"
+  }
+]

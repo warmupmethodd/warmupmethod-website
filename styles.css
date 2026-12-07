@@ -1,0 +1,297 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO MONOCROMÁTICO DE ALTO LUJO (ZERO-RED ARCHITECTURE)
+   ========================================================================== */
+:root {
+  --bg-obsidian: #0A0A0B;
+  --bg-anthracite: #141416;
+  --glass-surface: rgba(255, 255, 255, 0.03);
+  --glass-border: #26262A;
+  --text-pearl: #F4F4F6;
+  --text-silver: #9A9AA2;
+  --accent-chrome: #FFFFFF;
+  --accent-titanium: #D4D4D8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-pearl);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ocultar cursor nativo en pantallas con puntero fino */
+@media (pointer: fine) {
+  body, a, button, input, select, textarea, [data-interactive] {
+    cursor: none !important;
+  }
+}
+
+/* Grano cinematográfico sutil */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   ANIMACIÓN DE MARQUEE (CINTA DE PALABRAS EN MOVIMIENTO CONTINUO)
+   ========================================================================== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Parpadeo del cursor del Typewriter */
+.blink-cursor {
+  animation: cursorBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   TARJETAS GLASSMORPHISM & SPOTLIGHT
+   ========================================================================== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #26262A;
+  transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Brillo especular metálico para el card 12.12 */
+.chrome-sheen {
+  background: linear-gradient(
+    135deg,
+    #141416 0%,
+    #1D1D21 35%,
+    #2C2C32 50%,
+    #141416 70%,
+    #0D0D0F 100%
+  );
+  background-size: 220% 220%;
+  transition: background-position 0.8s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.chrome-sheen:hover {
+  background-position: 100% 100%;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* Texto degradado plata cromada */
+.text-chrome-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 55%, #71717A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   CURSOR PERSONALIZADO SUTIL
+   ========================================================================== */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.28s ease,
+              border-color 0.28s ease;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.is-hovering {
+  width: 54px;
+  height: 54px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #FFFFFF;
+  backdrop-filter: blur(2px);
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background-color: #FFFFFF;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor, .custom-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   ANIMACIONES DE REVELADO POR SCROLL
+   ========================================================================== */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   EFECTO TILT 3D & ACORDEÓN "EL MÉTODO"
+   ========================================================================== */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+  will-change: transform;
+}
+
+.method-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.method-item.is-open .method-body {
+  grid-template-rows: 1fr;
+}
+
+.method-inner {
+  overflow: hidden;
+}
+
+.method-plus {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.method-item.is-open .method-plus {
+  transform: rotate(45deg);
+  background-color: #F4F4F6;
+  color: #0A0A0B;
+}
+
+/* ==========================================================================
+   VISUALES GENERATIVOS ABSTRACTOS EN CSS
+   ========================================================================== */
+.art-monolith {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.18) 0%, transparent 45%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 18px),
+    linear-gradient(160deg, #1F1F24 0%, #0D0D0F 100%);
+}
+
+.art-waves {
+  background:
+    radial-gradient(ellipse at 30% 80%, rgba(212, 212, 216, 0.2) 0%, transparent 55%),
+    repeating-radial-gradient(circle at 80% 20%, transparent 0, transparent 14px, rgba(255, 255, 255, 0.05) 15px, transparent 16px),
+    linear-gradient(135deg, #18181B 0%, #0A0A0B 100%);
+}
+
+.art-grid-chrome {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.14) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    #111113;
+  background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+}
+
+.art-eclipse {
+  background:
+    radial-gradient(circle at 50% 50%, #0A0A0B 26%, rgba(255, 255, 255, 0.22) 28%, rgba(255, 255, 255, 0.04) 44%, transparent 68%),
+    linear-gradient(180deg, #161619 0%, #0A0A0B 100%);
+}
+
+/* Scrollbar minimalista */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262A;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9A9AA2;
+}
